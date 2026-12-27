@@ -35,7 +35,7 @@ func BuildReport(version, mode string, totalQueries, totalObservations int, find
 	}
 
 	return models.Report{
-		GeneratedAt: time.Now().UTC(),
+		GeneratedAt: time.Now(),
 		ToolVersion: version,
 		Mode:        mode,
 		Summary:     summary,
@@ -139,7 +139,7 @@ func RenderMarkdown(report models.Report) string {
 	var b strings.Builder
 
 	b.WriteString("# C2Hunter Threat Hunting Report\n\n")
-	fmt.Fprintf(&b, "- **Generated At (UTC):** %s\n", report.GeneratedAt.Format(time.RFC3339))
+	fmt.Fprintf(&b, "- **Generated At:** %s\n", report.GeneratedAt.Format(time.RFC3339))
 	fmt.Fprintf(&b, "- **Mode:** `%s`\n", report.Mode)
 	fmt.Fprintf(&b, "- **Version:** `%s`\n", report.ToolVersion)
 	fmt.Fprintf(&b, "- **Queries Executed:** %d\n", report.Summary.TotalQueries)

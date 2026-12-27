@@ -450,7 +450,7 @@ func newPCAPAnalyzeCmd(cfgPath, sigDir *string) *cobra.Command {
 }
 
 func writeReports(rep models.Report, outputDir, prefix, format string) error {
-	ts := time.Now().UTC().Format("20060102-150405")
+	ts := time.Now().Format("20060102-150405")
 	fmtMode := strings.ToLower(strings.TrimSpace(format))
 
 	if fmtMode == "json" || fmtMode == "both" || fmtMode == "all" {
