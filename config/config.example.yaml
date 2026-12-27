@@ -1,0 +1,27 @@
+# C2Hunter Configuration Template
+# Copy this file to config/config.yaml and fill in your API keys,
+# or set environment variables: SHODAN_API_KEY, GREYNOISE_API_KEY,
+# VIRUSTOTAL_API_KEY, ABUSEIPDB_API_KEY.
+
+api_keys:
+  shodan: ""
+  greynoise: ""
+  virustotal: ""
+  abuseipdb: ""
+
+scanner:
+  workers: 4
+  shodan_rate_limit_rps: 1.0
+  max_pages_per_query: 1
+  timeout_seconds: 30
+
+scoring:
+  min_report_score: 15
+  medium_threshold: 30
+  high_threshold: 60
+  critical_threshold: 80
+
+opsec:
+  # Active scanning (e.g., Nmap NSE) is strictly disabled by default.
+  active_scan_enabled: false
+  proxy_url: ""

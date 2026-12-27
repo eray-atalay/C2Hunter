@@ -1,0 +1,57 @@
+category: watermark
+description: Known pirated and threat-actor-associated Cobalt Strike Watermark IDs
+signatures:
+  - id: watermark-cs-pirated-0
+    name: Cobalt Strike Watermark 0 (Pirated / Leaked)
+    description: Zero watermark commonly observed in cracked or leaked Cobalt Strike builds
+    source: shodan
+    query: 'cobalt_strike_beacon.x86:"watermark: 0"'
+    match_value: "0"
+    score: 50
+    c2_family: Cobalt Strike
+    threat_actor: "Korsan / Sızdırılmış Sürüm"
+    tags: [watermark, pirated, cobalt-strike]
+
+  - id: watermark-cs-pirated-987654321
+    name: Cobalt Strike Watermark 987654321 (Pirated / Leaked)
+    description: Widely circulated cracked Cobalt Strike watermark ID
+    source: shodan
+    query: 'cobalt_strike_beacon.x86:"watermark: 987654321"'
+    match_value: "987654321"
+    score: 50
+    c2_family: Cobalt Strike
+    threat_actor: "Korsan / Sızdırılmış Sürüm"
+    tags: [watermark, pirated, cobalt-strike]
+
+  - id: watermark-cs-maze
+    name: Cobalt Strike Watermark 305419896 (Maze Ransomware)
+    description: Watermark ID linked to Maze Ransomware operations
+    source: shodan
+    query: 'cobalt_strike_beacon.x86:"watermark: 305419896"'
+    match_value: "305419896"
+    score: 50
+    c2_family: Cobalt Strike
+    threat_actor: "Maze Ransomware"
+    tags: [watermark, ransomware, maze, cobalt-strike]
+
+  - id: watermark-cs-trickbot
+    name: Cobalt Strike Watermark 1359593325 (Trickbot)
+    description: Watermark ID linked to Trickbot infrastructure
+    source: shodan
+    query: 'cobalt_strike_beacon.x86:"watermark: 1359593325"'
+    match_value: "1359593325"
+    score: 50
+    c2_family: Cobalt Strike
+    threat_actor: "Trickbot"
+    tags: [watermark, trickbot, cobalt-strike]
+
+  - id: watermark-cs-bazarloader-conti-ryuk
+    name: Cobalt Strike Watermark 1580103814 (BazarLoader / Conti / Ryuk)
+    description: Watermark ID associated with BazarLoader, Conti, and Ryuk campaigns
+    source: shodan
+    query: 'cobalt_strike_beacon.x86:"watermark: 1580103814"'
+    match_value: "1580103814"
+    score: 50
+    c2_family: Cobalt Strike
+    threat_actor: "BazarLoader / Conti / Ryuk"
+    tags: [watermark, bazarloader, conti, ryuk, cobalt-strike]

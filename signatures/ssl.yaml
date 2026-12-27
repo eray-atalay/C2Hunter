@@ -1,0 +1,22 @@
+category: ssl
+description: Default C2 SSL/TLS certificate subjects, issuers, and serial numbers
+signatures:
+  - id: ssl-cobaltstrike-default-subject
+    name: Cobalt Strike Default SSL Certificate Subject
+    description: Default self-signed keystore certificate shipped with Cobalt Strike
+    source: shodan
+    query: 'ssl:"C=USA, ST=Unknown, L=Unknown, O=Unknown, OU=Unknown, CN=localhost"'
+    match_value: "C=USA, ST=Unknown, L=Unknown, O=Unknown, OU=Unknown, CN=localhost"
+    score: 30
+    c2_family: Cobalt Strike
+    tags: [ssl, certificate, cobalt-strike]
+
+  - id: ssl-cobaltstrike-default-serial
+    name: Cobalt Strike Default SSL Serial (146473198 / 0x8bc922e)
+    description: Hardcoded Cobalt Strike default certificate serial number
+    source: shodan
+    query: 'ssl.cert.serial:146473198'
+    match_value: "146473198"
+    score: 30
+    c2_family: Cobalt Strike
+    tags: [ssl, serial, cobalt-strike]

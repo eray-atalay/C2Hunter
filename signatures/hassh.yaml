@@ -1,0 +1,12 @@
+category: hassh
+description: Default C2 SSH client and server HASSH fingerprints (GreyNoise)
+signatures:
+  - id: hassh-cobaltstrike-ssh-client
+    name: Cobalt Strike Default SSH Client HASSH
+    description: Known HASSH fingerprint associated with Cobalt Strike SSH client sessions
+    source: greynoise
+    query: 'raw_data.hassh.fingerprint:a7a87fbe86774c2e40cc4a7ea2ab1b3c'
+    match_value: "a7a87fbe86774c2e40cc4a7ea2ab1b3c"
+    score: 30
+    c2_family: Cobalt Strike
+    tags: [hassh, ssh, greynoise, cobalt-strike]

@@ -1,0 +1,32 @@
+category: jarm
+description: Known C2 framework TLS JARM fingerprints
+signatures:
+  - id: jarm-cobaltstrike-java11
+    name: Cobalt Strike JARM (Java 11)
+    description: Default Cobalt Strike Team Server TLS JARM fingerprint on Java 11
+    source: shodan
+    query: 'ssl.jarm:07d14d16d21d21d07c42d41d00041d24a458a375eef0c576d23a7bab9a9fb1'
+    match_value: "07d14d16d21d21d07c42d41d00041d24a458a375eef0c576d23a7bab9a9fb1"
+    score: 30
+    c2_family: Cobalt Strike
+    tags: [jarm, tls, cobalt-strike]
+
+  - id: jarm-sliver-golang
+    name: Sliver C2 JARM (Golang)
+    description: Default Sliver C2 Golang TLS JARM fingerprint
+    source: shodan
+    query: 'ssl.jarm:2ad2ad0002ad2ad00041d2ad2ad41da5207249a18099be84ef3c8811adc883'
+    match_value: "2ad2ad0002ad2ad00041d2ad2ad41da5207249a18099be84ef3c8811adc883"
+    score: 30
+    c2_family: Sliver
+    tags: [jarm, tls, sliver]
+
+  - id: jarm-mythic
+    name: Mythic C2 JARM
+    description: Default Mythic C2 TLS JARM fingerprint
+    source: shodan
+    query: 'ssl.jarm:2ad2ad0002ad2ad00042d42d000000ad9bf51cc3f5a1e29eecb81d0c7b06eb'
+    match_value: "2ad2ad0002ad2ad00042d42d000000ad9bf51cc3f5a1e29eecb81d0c7b06eb"
+    score: 30
+    c2_family: Mythic
+    tags: [jarm, tls, mythic]

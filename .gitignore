@@ -1,0 +1,13 @@
+# Binary outputs (anchored to repo root so cmd/c2hunter/ is not ignored)
+/c2hunter
+/c2hunter.exe
+/bin/
+
+# Local secrets & configuration
+config/config.yaml
+
+# Generated reports & temporary files
+reports/
+out/
+*.pcap
+*.pcapng

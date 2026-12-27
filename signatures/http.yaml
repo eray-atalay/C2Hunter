@@ -1,0 +1,43 @@
+category: http
+description: Direct product banners, HTTP response hashes, empty 404 anomalies, and default C2 ports
+signatures:
+  - id: product-cobaltstrike-beacon
+    name: Shodan Product Cobalt Strike Beacon
+    description: Direct Shodan product identification for Cobalt Strike Beacon
+    category: product
+    source: shodan
+    query: 'product:"Cobalt Strike Beacon"'
+    match_value: "Cobalt Strike Beacon"
+    score: 50
+    c2_family: Cobalt Strike
+    tags: [product, cobalt-strike]
+
+  - id: http-cs-port50050-empty
+    name: Cobalt Strike Team Server Port 50050 with Empty HTML
+    description: Default Team Server port 50050 returning an empty HTML body (html_hash 0)
+    source: shodan
+    query: 'port:50050 http.html_hash:0'
+    match_value: "port:50050"
+    score: 15
+    c2_family: Cobalt Strike
+    tags: [http, port-50050, cobalt-strike]
+
+  - id: http-cs-html-hash-default
+    name: Cobalt Strike Default HTTP HTML Hash (-1153130283)
+    description: Known Cobalt Strike default HTTP response body hash
+    source: shodan
+    query: 'http.html_hash:-1153130283'
+    match_value: "-1153130283"
+    score: 15
+    c2_family: Cobalt Strike
+    tags: [http, html-hash, cobalt-strike]
+
+  - id: http-reliablesite-443-empty404
+    name: ReliableSite 443 Empty 404 Response
+    description: Empty HTTP 404 response on port 443 hosted on ReliableSite.Net LLC
+    source: shodan
+    query: 'org:"ReliableSite.Net LLC" port:"443" HTTP/1.1 404 Not Found "Content-Length: 0"'
+    match_value: "404-content-length-0"
+    score: 15
+    c2_family: Cobalt Strike
+    tags: [http, empty-404, suspicious-isp]

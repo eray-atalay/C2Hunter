@@ -1,0 +1,10 @@
+category: isp
+description: Frequently abused hosting providers and data centers for C2 infrastructure
+signatures:
+  - id: isp-reliablesite
+    name: Suspicious Hosting Provider (ReliableSite.Net LLC)
+    description: Hosting provider frequently observed in Cobalt Strike C2 deployments (port 443)
+    source: correlator
+    match_value: "ReliableSite.Net LLC"
+    score: 15
+    tags: [isp, hosting, correlation]
